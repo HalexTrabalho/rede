@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Redes de Computadores | Guia Completo</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #10b981;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --header-bg: #0f172a;
+            --card-bg: #ffffff;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Content Sections */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-tag {
+            background-color: #e2e8f0;
+            color: #475569;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            margin-top: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Quiz Section */
+        .quiz-section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .quiz-header {
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            background-color: #fdfdfd;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--header-bg);
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f1f5f9;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        /* Feedback Styles */
+        .correct-answer {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+            color: #065f46;
+        }
+
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+
+        .feedback-msg {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Button Styles */
+        .btn-calculate {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-calculate:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-calculate:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+
+        .result-good {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .result-bad {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .grid-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Arquitetura de Redes</h1>
+        <p>Um guia técnico sobre os tipos de conexões e suas aplicações</p>
+    </header>
+
+    <div class="container">
+        <!-- Introduction -->
+        <div style="margin-bottom: 2rem; padding: 1rem; background: #fff; border-radius: 8px; box-shadow: var(--shadow);">
+            <h2 style="color: var(--header-bg); margin-bottom: 0.5rem;">Introdução</h2>
+            <p>A internet e as comunicações digitais não são uma entidade única, mas sim um conjunto de diferentes tipos de redes interconectadas. Cada tipo é classificado principalmente pelo seu <strong>alcance geográfico</strong> e finalidade. Abaixo, exploramos as principais categorias utilizadas na infraestrutura global.</p>
+        </div>
+
+        <!-- Content Cards -->
+        <div class="grid-cards">
+            
+            <!-- PAN -->
+            <div class="card">
+                <span class="card-tag">Curto Alcance</span>
+                <h2>PAN (Personal Area Network)</h2>
+                <p>A rede mais básica, focada na conexão pessoal entre dispositivos próximos (aprox. 10 metros).</p>
+                <ul>
+                    <li><strong>Tecnologias:</strong> Bluetooth, NFC, USB.</li>
+                    <li><strong>Exemplos:</strong> Fones Bluetooth, Smartwatches, pagamento por aproximação.</li>
+                    <li><strong>Destaque:</strong> Experimentos com "Body Area Networks" usam a pele humana como condutor.</li>
+                </ul>
+            </div>
+
+            <!-- LAN -->
+            <div class="card">
+                <span class="card-tag">Local</span>
+                <h2>LAN (Local Area Network)</h2>
+                <p>Rede que conecta dispositivos em um espaço limitado como casas, escritórios ou escolas. Prioriza velocidade e baixa latência.</p>
+                <ul>
+                    <li><strong>Conexão:</strong> Principalmente via cabos Ethernet conectados a Switches.</li>
+                    <li><strong>Vantagens:</strong> Alta velocidade, estabilidade, ideal para transferências pesadas.</li>
+                    <li><strong>Segurança:</strong> Isolada da internet pública, facilitando controle de acesso.</li>
+                </ul>
+            </div>
+
+            <!-- WLAN -->
+            <div class="card">
+                <span class="card-tag">Local Sem Fio</span>
+                <h2>WLAN (Wireless LAN)</h2>
+                <p>A versão sem fio da LAN. É o popular Wi-Fi que usamos diariamente.</p>
+                <ul>
+                    <li><strong>Mobilidade:</strong> Permite conexão livre de cabos.</li>
+                    <li><strong>Desvantagens:</strong> Maior latência (ping), sujeito a interferências de paredes e outros eletrônicos.</li>
+                    <li><strong>Segurança:</strong> Exige criptografia forte (WPA2/WPA3) pois o sinal se propaga pelo ar.</li>
+                </ul>
+            </div>
+
+            <!-- CAN -->
+            <div class="card">
+                <span class="card-tag">Campus</span>
+                <h2>CAN (Campus Area Network)</h2>
+                <p>Conecta múltiplos prédios dentro de uma área específica e limitada, como uma universidade ou complexo industrial.</p>
+                <ul>
+                    <li><strong>Estrutura:</strong> Vários Access Points interligados.</li>
+                    <li><strong>Uso:</strong> Permite que alunos/funcionários acessem recursos internos de qualquer prédio do campus.</li>
+                    <li><strong>Controle:</strong> Acesso restrito a usuários autorizados.</li>
+                </ul>
+            </div>
+
+            <!-- MAN -->
+            <div class="card">
+                <span class="card-tag">Metropolitana</span>
+                <h2>MAN (Metropolitan Area Network)</h2>
+                <p>Rede que cobre uma cidade inteira, conectando bairros e empresas.</p>
+                <ul>
+                    <li><strong>Infraestrutura:</strong> Fibra óptica e torres de micro-ondas (rádio).</li>
+                    <li><strong>Exemplo:</strong> A rede do seu provedor de internet local que distribui o sinal pela cidade.</li>
+                    <li><strong>Vulnerabilidade:</strong> Desastres naturais podem cortar cabos e derrubar a comunicação da cidade.</li>
+                </ul>
+            </div>
+
+            <!-- WAN -->
+            <div class="card">
+                <span class="card-tag">Global</span>
+                <h2>WAN (Wide Area Network)</h2>
+                <p>A maior rede existente, conectando países e continentes. A Internet é o maior exemplo de WAN.</p>
+                <ul>
+                    <li><strong>Espinha Dorsal:</strong> Cabos submarinos transoceânicos e satélites.</li>
+                    <li><strong>Funcionamento:</strong> Conecta várias LANs e MANs.</li>
+                    <li><strong>Exemplo Prático:</strong> Enviar um e-mail do Brasil para o Japão.</li>
+                </ul>
+            </div>
+
+            <!-- VPN -->
+            <div class="card">
+                <span class="card-tag">Segurança</span>
+                <h2>VPN (Virtual Private Network)</h2>
+                <p>Cria um túnel criptografado seguro sobre uma rede pública (Internet).</p>
+                <ul>
+                    <li><strong>Função:</strong> Protege dados contra interceptação (Hackers/ISPs).</li>
+                    <li><strong>Geolocalização:</strong> Permite alterar o IP para parecer estar em outro país.</li>
+                    <li><strong>Uso Corporativo:</strong> Acesso seguro a sistemas internos via Home Office.</li>
+                </ul>
+            </div>
+
+            <!-- SAN -->
+            <div class="card">
+                <span class="card-tag">Armazenamento</span>
+                <h2>SAN (Storage Area Network)</h2>
+                <p>Rede de altíssima velocidade dedicada exclusivamente à comunicação entre servidores e dispositivos de armazenamento.</p>
+                <ul>
+                    <li><strong>Público:</strong> Big Techs (Google, Amazon) e Data Centers.</li>
+                    <li><strong>Objetivo:</strong> Acesso a dados em velocidade máxima sem congestionar a rede de usuários (LAN).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-section" id="quiz-anchor">
+            <div class="quiz-header">
+                <h2>Quiz de Conhecimento</h2>
+                <p>Teste o que você aprendeu. As perguntas mudam a cada atualização!</p>
+            </div>
+            
+            <form id="quiz-form">
+                <div id="questions-container">
+                    <!-- Perguntas serão inseridas via JavaScript -->
+                </div>
+                
+                <button type="button" class="btn-calculate" id="btn-calc" onclick="calcularNota()">Calcular Nota</button>
+            </form>
+
+            <div id="result-display" class="result-box"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; Halex System&reg</p>
+    </footer>
+
+    <script>
+        // Banco de Dados de Questões (Simulado) - Total de 22 questões para garantir rotação
+        const questionBank = [
+            {
+                id: 1,
+                question: "Qual rede é caracterizada pelo curto alcance (aprox. 10m) e uso de Bluetooth?",
+                options: ["LAN", "PAN", "WAN", "MAN"],
+                answer: 1 // Index da resposta correta (PAN)
+            },
+            {
+                id: 2,
+                question: "O que significa a sigla LAN?",
+                options: ["Large Area Network", "Local Area Network", "Light Access Node", "Long Area Network"],
+                answer: 1
+            },
+            {
+                id: 3,
+                question: "Qual a principal desvantagem de uma rede WLAN (Wi-Fi) comparada a uma LAN cabeada?",
+                options: ["Menor custo", "Maior latência e interferência", "Impossibilidade de usar senhas", "Alcance global"],
+                answer: 1
+            },
+            {
+                id: 4,
+                question: "Qual tipo de rede conecta vários prédios dentro de uma universidade?",
+                options: ["PAN", "WAN", "CAN", "SAN"],
+                answer: 2
+            },
+            {
+                id: 5,
+                question: "A Internet global é o exemplo clássico de qual tipo de rede?",
+                options: ["LAN", "MAN", "WAN", "VPN"],
+                answer: 2
+            },
+            {
+                id: 6,
+                question: "Qual a principal função de uma VPN?",
+                options: ["Aumentar a velocidade da internet", "Criar um túnel criptografado e seguro", "Conectar mouses sem fio", "Substituir cabos de fibra óptica"],
+                answer: 1
+            },
+            {
+                id: 7,
+                question: "Para que serve uma SAN (Storage Area Network)?",
+                options: ["Conectar servidores a dispositivos de armazenamento em alta velocidade", "Criar redes sociais", "Transmitir rádio em cidades", "Proteger computadores pessoais"],
+                answer: 0
+            },
+            {
+                id: 8,
+                question: "Qual infraestrutura é considerada a 'espinha dorsal' da WAN global?",
+                options: ["Roteadores Wi-Fi domésticos", "Cabos USB", "Cabos submarinos e satélites", "Torres de celular apenas"],
+                answer: 2
+            },
+            {
+                id: 9,
+                question: "NFC e conexões USB para transferência de dados são exemplos de:",
+                options: ["MAN", "PAN", "SAN", "CAN"],
+                answer: 1
+            },
+            {
+                id: 10,
+                question: "Uma rede que cobre uma cidade inteira utilizando fibra óptica e micro-ondas é uma:",
+                options: ["LAN", "MAN", "PAN", "VPN"],
+                answer: 1
+            },
+            {
+                id: 11,
+                question: "Qual dispositivo é fundamental para organizar o tráfego em uma LAN cabeada?",
+                options: ["Switch", "Monitor", "Impressora", "Cabo HDMI"],
+                answer: 0
+            },
+            {
+                id: 12,
+                question: "Por que redes cabeadas (LAN) são preferidas para jogos competitivos?",
+                options: ["São mais baratas", "Possuem menor latência (ping)", "São mais fáceis de instalar", "Não precisam de eletricidade"],
+                answer: 1
+            },
+            {
+                id: 13,
+                question: "Qual protocolo de segurança é recomendado para redes Wi-Fi modernas?",
+                options: ["WEP", "WPA3", "HTTP", "FTP"],
+                answer: 1
+            },
+            {
+                id: 14,
+                question: "Se um terremoto romper cabos de fibra de uma cidade, qual rede é diretamente afetada?",
+                options: ["PAN", "MAN", "Bluetooth", "NFC"],
+                answer: 1
+            },
+            {
+                id: 15,
+                question: "O que permite que uma VPN 'mascare' sua localização geográfica?",
+                options: ["Alteração do endereço IP através de um servidor remoto", "Desligamento do GPS", "Uso de modo anônimo no navegador", "Troca da placa de rede"],
+                answer: 0
+            },
+            {
+                id: 16,
+                question: "Redes 'Body Area' (no corpo humano) são uma evolução de qual tipo?",
+                options: ["WAN", "PAN", "SAN", "MAN"],
+                answer: 1
+            },
+            {
+                id: 17,
+                question: "Qual a principal vantagem da WLAN sobre a LAN?",
+                options: ["Segurança", "Velocidade extrema", "Mobilidade", "Baixo ping"],
+                answer: 2
+            },
+            {
+                id: 18,
+                question: "Grandes empresas como Google e Amazon dependem fortemente de qual rede para dados?",
+                options: ["SAN", "PAN", "Bluetooth", "Rede doméstica"],
+                answer: 0
+            },
+            {
+                id: 19,
+                question: "O uso de 'Walkie-Talkies' por equipes de resgate em uma cidade faz parte de uma:",
+                options: ["LAN", "MAN", "PAN", "SAN"],
+                answer: 1
+            },
+            {
+                id: 20,
+                question: "Qual é o menor tipo de rede em termos de alcance geográfico?",
+                options: ["WAN", "MAN", "LAN", "PAN"],
+                answer: 3
+            },
+            {
+                id: 21,
+                question: "Interferência de paredes é um problema típico de:",
+                options: ["Cabos de Fibra", "Ethernet", "WLAN (Wi-Fi)", "Cabos Submarinos"],
+                answer: 2
+            },
+            {
+                id: 22,
+                question: "Ao enviar um e-mail para outro continente, os dados passam por:",
+                options: ["Apenas sua rede local", "Uma combinação de LAN, MAN e WAN", "Apenas Bluetooth", "Uma SAN local"],
+                answer: 1
+            }
+        ];
+
+        // Variável para armazenar as questões selecionadas na sessão atual
+        let currentQuestions = [];
+
+        // Função para embaralhar array (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Inicializar Quiz ao carregar a página
+        window.addEventListener('DOMContentLoaded', () => {
+            initQuiz();
+        });
+
+        function initQuiz() {
+            // Embaralha o banco de questões completo
+            const shuffledBank = shuffleArray([...questionBank]);
+            
+            // Seleciona as primeiras 10 questões (garante aleatoriedade e rotação de conteúdo a cada refresh)
+            currentQuestions = shuffledBank.slice(0, 10);
+            
+            renderQuestions();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            currentQuestions.forEach((q, index) => {
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block';
+                qBlock.setAttribute('data-id', index);
+
+                const qTitle = document.createElement('div');
+                qTitle.className = 'question-text';
+                qTitle.innerText = `${index + 1}. ${q.question}`;
+                qBlock.appendChild(qTitle);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options-group';
+
+                q.options.forEach((opt, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'option-label';
+                    
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `question_${index}`;
+                    input.value = optIndex;
+                    
+                    label.appendChild(input);
+                    label.appendChild(document.createTextNode(opt));
+                    optionsDiv.appendChild(label);
+                });
+
+                qBlock.appendChild(optionsDiv);
+                
+                // Div para mensagem de feedback individual
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback-msg';
+                feedbackDiv.id = `feedback_${index}`;
+                qBlock.appendChild(feedbackDiv);
+
+                container.appendChild(qBlock);
+            });
+        }
+
+        function calcularNota() {
+            const btn = document.getElementById('btn-calc');
+            
+            // Desativa o botão permanentemente nesta sessão
+            btn.disabled = true;
+            btn.innerText = "Nota Calculada";
+
+            let score = 0;
+            const total = currentQuestions.length;
+
+            currentQuestions.forEach((q, index) => {
+                // Obter a opção selecionada
+                const selected = document.querySelector(`input[name="question_${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback_${index}`);
+                const optionsGroup = document.querySelectorAll(`input[name="question_${index}"]`);
+                
+                // Desabilitar inputs para congelar o quiz
+                optionsGroup.forEach(opt => opt.disabled = true);
+
+                let isCorrect = false;
+
+                if (selected) {
+                    const answerValue = parseInt(selected.value);
+                    if (answerValue === q.answer) {
+                        score++;
+                        isCorrect = true;
+                        selected.parentElement.classList.add('correct-answer');
+                        feedbackDiv.innerText = "✓ Correto!";
+                        feedbackDiv.style.color = "#065f46";
+                    } else {
+                        selected.parentElement.classList.add('wrong-answer');
+                        feedbackDiv.innerText = `✗ Incorreto. A resposta certa era: ${q.options[q.answer]}`;
+                        feedbackDiv.style.color = "#991b1b";
+                    }
+                } else {
+                    feedbackDiv.innerText = `✗ Você não respondeu. A resposta certa era: ${q.options[q.answer]}`;
+                    feedbackDiv.style.color = "#991b1b";
+                }
+
+                // Destacar a resposta correta se o usuário errou ou não marcou
+                if (!isCorrect) {
+                    // Encontrar o input correto
+                    const correctInput = document.querySelector(`input[name="question_${index}"][value="${q.answer}"]`);
+                    if(correctInput) {
+                        correctInput.parentElement.classList.add('correct-answer');
+                        // Adicionar um marcador visual extra
+                        const correctBadge = document.createElement('span');
+                        correctBadge.innerText = " (Correta)";
+                        correctBadge.style.fontWeight = "bold";
+                        correctBadge.style.marginLeft = "5px";
+                        correctInput.parentElement.appendChild(correctBadge);
+                    }
+                }
+            });
+
+            // Exibir Resultado Final
+            const resultBox = document.getElementById('result-display');
+            resultBox.style.display = 'block';
+            resultBox.innerText = `Sua Nota: ${score} / ${total}`;
+
+            if (score >= 7) {
+                resultBox.className = "result-box result-good";
+                resultBox.innerText += " - Excelente trabalho!";
+            } else {
+                resultBox.className = "result-box result-bad";
+                resultBox.innerText += " - Revise o conteúdo e tente novamente (F5).";
+            }
+
+            // Scroll suave até o resultado
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
